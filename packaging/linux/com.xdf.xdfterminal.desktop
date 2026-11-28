@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=XDFterminal
+Comment=A terminal on GPUI and Ely
+Exec=xdfterminal
+X-TerminalArgDir=--working-directory
+X-TerminalArgExec=-e
+Icon=com.fzxdf.xdfterminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupWMClass=com.fzxdf.xdfterminal

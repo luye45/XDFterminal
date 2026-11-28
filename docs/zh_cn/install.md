@@ -1,0 +1,92 @@
+# Linux
+
+[English](../en_us/install.md) / 中文
+
+把 `VERSION` 换成该发行版的版本号。Linux 构建需要 glibc 2.35 或
+更高、X11 或 Wayland 桌面，以及可用的图形驱动。系统软件包通过包管理器
+安装运行库、桌面项和图标。下列格式可用
+`scripts/linux-packages.sh` 构建。请用所选发行版实际列出的资源；
+打包 CI 的产物是另外的下载。
+
+在 Ubuntu 22.04、Ubuntu 24.04 或 Debian 12 上：
+
+```sh
+sudo apt install ./xdfterminal_VERSION_amd64.deb
+```
+
+在 Fedora 43 上：
+
+```sh
+sudo dnf install ./xdfterminal-VERSION-1.x86_64.rpm
+```
+
+更新时用同样方式安装更新的软件包。卸载用
+`sudo apt remove xdfterminal` 或 `sudo dnf remove xdfterminal`。
+软件包操作不会动 `~/.config/XDFTerminal`。
+
+AppImage 无需系统安装即可运行：
+
+```sh
+chmod +x XDFterminal-VERSION-linux-x86_64.AppImage
+./XDFterminal-VERSION-linux-x86_64.AppImage
+```
+
+它自带键盘库，但使用主机的 glibc、X11/Wayland、
+图形库和已安装的字体。主机上需安装 `git`、`curl` 和 `xdg-utils`，
+才能用 Git、检查更新和打开桌面链接。没有 FUSE 时，运行
+`./XDFterminal-VERSION-linux-x86_64.AppImage --appimage-extract-and-run`。
+更新则替换该文件；卸载则删除它。其他发行版和
+Wayland 桌面需在各自的图形栈上试过。
+
+压缩包仍可用。先安装 libxkbcommon、libxkbcommon-x11、libxcb、
+桌面的运行库和上面那些工具：
+
+```sh
+tar -xzf XDFterminal-VERSION-linux-x86_64.tar.gz
+cd XDFterminal-VERSION-linux-x86_64
+install -Dm755 xdfterminal -t ~/.local/bin
+install -Dm644 com.fzxdf.xdfterminal.desktop -t ~/.local/share/applications
+install -Dm644 com.fzxdf.xdfterminal.svg -t ~/.local/share/icons/hicolor/scalable/apps
+install -Dm644 xdfterminal.1.gz -t ~/.local/share/man/man1
+```
+
+桌面项运行 `xdfterminal`，所以 `~/.local/bin` 必须在 `PATH` 上。
+用更新的压缩包再跑一遍这些命令即可更新。卸载则删掉
+这四个已安装的文件；设置仍留在配置文件夹里。
+
+# Windows
+
+Windows 10 或更高，x86_64；或 ARM64 上的 Windows 11。运行
+`XDFterminal-VERSION-windows-x86_64-setup.exe`（ARM64 用 `-windows-aarch64-setup.exe`）：它只为当前账户安装，默认装到
+`%LOCALAPPDATA%\Programs\XDFTerminal`，添加开始菜单项，可在 设置 › 应用 中卸载，设置文件保留。或者把
+`XDFterminal-VERSION-windows-x86_64.zip`（ARM64 用 `-windows-aarch64.zip`）解压到任意位置，运行 `XDFterminal.exe`；`conpty.dll`、`OpenConsole.exe` 和 `OpenConsoleProxy.dll`
+须留在它旁边。设置 › 终端 › 资源管理器菜单 可在文件夹的右键菜单中加入
+“在 XDFterminal 中打开”。微软的目录收录后也可用 winget：
+
+```powershell
+winget install FZXDFOpenSource.XDFTerminal
+```
+
+构建未做代码签名，所以 Windows 可能有两种不同的拦截：
+
+- **SmartScreen**，“Windows 已保护你的电脑”，依据下载的信誉而非内容判断。
+  先用 `Get-FileHash FILE` 核对文件的 SHA-256 与发行页一致，再点按
+  “更多信息”，然后“仍要运行”。
+- **Microsoft Defender**，如 `Trojan:Script/Wacatac.C!ml` 这样的检测，
+  是恶意软件判定。`!ml` 表示机器学习的推测，病毒库更新后常会消失。
+  不要关闭防护，也不要添加排除项。在以管理员身份运行的 PowerShell 中先更新 Defender
+  （`Update-MpSignature`），重新下载，核对 SHA-256，再扫描
+  （`& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File FILE`）。
+  若仍报警，请在 <https://www.microsoft.com/wdsi/filesubmission> 提交误报，
+  并开一个 issue，写明检测名称、病毒库版本和哈希。
+
+zip 里只有 `XDFterminal.exe`、`LICENSE-conpty`，以及来自 NuGet
+`Microsoft.Windows.Console.ConPTY` 的微软签名 `conpty.dll` 和 `OpenConsole.exe`，以及来自 Windows Terminal 1.25.3131.0 MIT zip 的 `OpenConsoleProxy.dll`。
+
+# 启动失败
+
+启动失败时（包括读不了设置文件），错误显示在对话框里，回答后退出。新版本写下的
+设置文件会让旧版本无法启动，对话框会指出旧版本不认识的字段。要回退，从
+`settings.json` 删去该字段，或把文件移走，以默认设置启动。文件位于 macOS 的
+`~/Library/Application Support/XDFTerminal`、Windows 的 `%APPDATA%\XDFTerminal`、
+Linux 的 `$XDG_CONFIG_HOME/XDFTerminal`（未设置时为 `~/.config/XDFTerminal`）。

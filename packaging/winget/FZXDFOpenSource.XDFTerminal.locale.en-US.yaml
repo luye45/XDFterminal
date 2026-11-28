@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: FZXDFOpenSource.XDFTerminal
+PackageVersion: @VERSION@
+PackageLocale: en-US
+Publisher: FZXDF Open Source
+PublisherUrl: https://github.com/FZXDF-Open-Source
+PublisherSupportUrl: https://github.com/FZXDF-Open-Source/XDFTerminal/issues
+PackageName: XDFterminal
+PackageUrl: https://github.com/FZXDF-Open-Source/XDFTerminal
+License: MIT
+LicenseUrl: https://github.com/FZXDF-Open-Source/XDFTerminal/blob/main/LICENSE
+ShortDescription: A terminal on GPUI and Ely components.
+Moniker: xdfterminal
+Tags:
+- terminal
+- console
+- shell
+ReleaseNotesUrl: https://github.com/FZXDF-Open-Source/XDFTerminal/releases/tag/v@VERSION@
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

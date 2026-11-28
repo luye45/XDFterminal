@@ -1,0 +1,48 @@
+.TH XDFTERMINAL 1
+.SH NAME
+xdfterminal \- terminal on GPUI and Ely
+.SH SYNOPSIS
+.B xdfterminal
+.RI [ folder ]
+.br
+.B xdfterminal
+.BI --working-directory " folder"
+.br
+.B xdfterminal
+.BI -d " folder"
+.br
+.B xdfterminal
+.BI --startingDirectory " folder"
+.br
+.B xdfterminal
+.RB [ -d
+.IR folder ]
+.B -e
+.I program
+.RI [ argument ...]
+.SH DESCRIPTION
+XDFterminal is a graphical terminal for X11 and Wayland.
+Sessions sit on the left, the terminal in the middle, and Git or Files on the right.
+Open Settings with Ctrl-comma to change appearance, shell and terminal settings.
+Settings lists the keyboard shortcuts available on the current platform.
+Given a folder, the first session starts there.
+The directory options accept the forms used by Linux xdg-terminal-exec and
+Windows Terminal.
+With
+.BR -e ,
+the first session runs the program and its arguments as written, in the
+folder given or the current one, without shell integration, and closes
+when the program ends.
+.B -e
+comes last: every word after it belongs to the program.
+.SH FILES
+.I $XDG_CONFIG_HOME/XDFterminal/settings.json
+.br
+Settings are saved here, or in
+.I ~/.config/XDFTerminal/settings.json
+when XDG_CONFIG_HOME is unset.
+Installing, upgrading or removing a package does not remove this file.
+.SH SEE ALSO
+.UR https://github.com/FZXDF-Open-Source/XDFTerminal
+XDFterminal documentation and releases
+.UE
