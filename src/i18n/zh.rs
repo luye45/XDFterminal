@@ -224,8 +224,6 @@ pub const MESSAGES: &[(&str, &str)] = &[
         "et.terminal.ely_hint",
         "从窗口左下角探出头",
     ),
-    ("et.terminal.ely_low", "缩头探出"),
-    ("et.terminal.ely_low_hint", "指针移到它身上之前，只露出头顶"),
     ("et.terminal.auto_updates", "自动检查更新"),
     ("et.terminal.auto_updates_hint", "启动时及每天一次"),
     ("et.terminal.control", "命令行控制"),

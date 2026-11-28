@@ -236,11 +236,6 @@ pub const MESSAGES: &[(&str, &str)] = &[
         "et.terminal.ely_hint",
         "Peeks over the bottom-left corner of the window",
     ),
-    ("et.terminal.ely_low", "Peek low"),
-    (
-        "et.terminal.ely_low_hint",
-        "Only the top of its head shows until the pointer comes over it",
-    ),
     (
         "et.terminal.auto_updates",
         "Check for updates automatically",

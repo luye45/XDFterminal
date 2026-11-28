@@ -200,8 +200,6 @@ pub struct Settings {
     pub ely: bool,
     /// How far in from the pane's left edge she stands, in points, as a drag left her.
     pub ely_left: f32,
-    /// The reader shows only the top of its head until the pointer comes over it.
-    pub ely_low: bool,
     /// A check for a newer release at start and once a day.
     pub check_updates: bool,
     /// Whether `xdfterminal ctl` may read and type into sessions.
@@ -289,7 +287,6 @@ impl Default for Settings {
             restore_sessions: true,
             ely: true,
             ely_left: 140.0,
-            ely_low: false,
             check_updates: true,
             control: false,
             show_sessions: true,
