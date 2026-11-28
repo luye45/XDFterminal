@@ -80,6 +80,15 @@ fn fonts(settings: &Settings, cx: &App) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Removes settings that existed in older builds but no longer exist, so their files still load.
+fn strip_removed_fields(text: &str) -> anyhow::Result<String> {
+    let mut value: serde_json::Value = serde_json::from_str(text)?;
+    if let Some(object) = value.as_object_mut() {
+        object.remove("ely_low");
+    }
+    Ok(serde_json::to_string(&value)?)
+}
+
 /// The file's settings; defaults when there is no file. A file that fails to read or check is an error.
 pub fn load(path: &Path) -> anyhow::Result<Settings> {
     let text = match fs::read_to_string(path) {
@@ -92,7 +101,10 @@ pub fn load(path: &Path) -> anyhow::Result<Settings> {
             return Err(error).with_context(|| format!("settings: cannot read {}", path.display()));
         }
     };
-    let mut reader = serde_json::Deserializer::from_str(&text);
+    // Drop fields removed in newer builds so older settings files still load.
+    let clean = strip_removed_fields(&text)
+        .with_context(|| format!("settings: {} does not parse", path.display()))?;
+    let mut reader = serde_json::Deserializer::from_str(&clean);
     let settings: Settings = serde_path_to_error::deserialize(&mut reader).map_err(|error| {
         anyhow::anyhow!(
             "settings: {} does not parse at `{}`: {}",
@@ -281,4 +293,15 @@ mod tests {
         assert!(format!("{error:#}").contains("background_opacity is -0.1"));
         fs::remove_dir_all(folder).expect("cleanup");
     }
+    #[test]
+    fn a_file_with_a_removed_setting_still_loads() {
+        let folder = folder("removed");
+        let path = folder.join("settings.json");
+        fs::create_dir_all(&folder).expect("folder");
+        fs::write(&path, r#"{ "ely_low": false, "ely": true }"#).expect("write");
+        let settings = load(&path).expect("the removed field is ignored");
+        assert!(settings.ely, "the fields that remain still load");
+        fs::remove_dir_all(folder).expect("cleanup");
+    }
+
 }
